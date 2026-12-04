@@ -92,7 +92,7 @@ function pickImage(memo, signal) {
     throw new ActionError('picker_busy', 'Finish the open image picker first.');
   }
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const dialog = document.createElement('dialog');
     dialog.id = 'dopame-memos-image-picker';
     dialog.setAttribute('aria-labelledby', 'dopame-memos-image-title');
@@ -101,33 +101,49 @@ function pickImage(memo, signal) {
     const title = document.createElement('h2');
     title.id = 'dopame-memos-image-title';
     title.textContent = 'Attach an image';
-    const label = document.createElement('label');
+    const label = document.createElement('p');
     label.textContent = `Choose a PNG or JPEG for ${memo}`;
-    label.style.display = 'block';
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/png,image/jpeg';
-    input.style.cssText = 'display:block;margin:.8rem 0;';
-    label.append(input);
+    const choose = document.createElement('button');
+    choose.type = 'button';
+    choose.textContent = 'Choose image';
+    choose.style.marginRight = '1rem';
     const cancel = document.createElement('button');
     cancel.type = 'button';
     cancel.textContent = 'Cancel';
 
-    function finish(file) {
+    function cleanup() {
       signal.removeEventListener('abort', onCancel);
       dialog.remove();
-      resolve(file);
     }
 
     function onCancel() {
-      finish(null);
+      cleanup();
+      resolve(null);
     }
 
     dialog.addEventListener('close', onCancel, { once: true });
-    input.addEventListener('change', () => finish(input.files?.[0] ?? null), { once: true });
     cancel.addEventListener('click', onCancel, { once: true });
     signal.addEventListener('abort', onCancel, { once: true });
-    dialog.append(title, label, cancel);
+    choose.addEventListener('click', async () => {
+      choose.disabled = true;
+      try {
+        // The native portal can close a file input without emitting a cancel event.
+        const [handle] = await window.showOpenFilePicker({
+          types: [{ description: 'PNG or JPEG images', accept: { 'image/png': ['.png'], 'image/jpeg': ['.jpg', '.jpeg'] } }],
+          excludeAcceptAllOption: true,
+        });
+        const file = handle ? await handle.getFile() : null;
+        cleanup();
+        resolve(file);
+      } catch (error) {
+        if (error.name === 'AbortError') onCancel();
+        else {
+          cleanup();
+          reject(new ActionError('picker_failed', 'Memos could not open or read the selected file.'));
+        }
+      }
+    }, { once: true });
+    dialog.append(title, label, choose, cancel);
     document.body.append(dialog);
     dialog.showModal();
   });
@@ -138,6 +154,19 @@ function imageType(bytes) {
   if (png.every((byte, index) => bytes[index] === byte)) return 'image/png';
   if (bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return 'image/jpeg';
   throw new ActionError('invalid_image', 'Choose a PNG or JPEG image.');
+}
+
+async function decodeImage(bytes, type) {
+  const preview = URL.createObjectURL(new Blob([bytes], { type }));
+  try {
+    const image = new Image();
+    image.src = preview;
+    await image.decode();
+  } catch {
+    throw new ActionError('invalid_image', 'Choose a readable PNG or JPEG image.');
+  } finally {
+    URL.revokeObjectURL(preview);
+  }
 }
 
 function encodeBase64(bytes) {
@@ -161,9 +190,13 @@ async function attachMemoImage(args, call) {
   call.progress(0, 'Choose an image in the Memos window.');
   const file = await pickImage(memo, call.signal);
   if (!file || call.signal.aborted) throw new ActionError('cancelled', 'Image selection was cancelled.');
+  if (!file.name || /^[ .]|[ .]$|[/\\]/.test(file.name)) {
+    throw new ActionError('invalid_filename', 'Choose an image with a filename that starts and ends with a character other than a space or period. Do not use path separators.');
+  }
   if (file.size > MAX_IMAGE_BYTES) throw new ActionError('image_too_large', 'Choose an image up to 4 MiB.');
   const bytes = new Uint8Array(await file.arrayBuffer());
   const type = imageType(bytes);
+  await decodeImage(bytes, type);
   if (await currentUser(call.signal) !== user) {
     throw new ActionError('session_changed', 'The signed-in Memos account changed. Choose the image again.');
   }

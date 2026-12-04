@@ -1,4 +1,5 @@
 import { spawn } from 'bun';
+import { randomBytes } from 'node:crypto';
 import { mkdir, statfs } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -8,7 +9,8 @@ if (!dataDir || !socketDir) {
   throw new Error('Memos needs the Dopame application data and socket directories.');
 }
 
-const socket = join(socketDir, 'memos.sock');
+// A forced stop can leave a socket behind. Keep the new filename within the same path limit.
+const socket = join(socketDir, `m-${randomBytes(6).toString('base64url')}`);
 const executable = join(import.meta.dir, 'vendor/memos/memos');
 const upstream = 'http://acde.local';
 const forwardedHeaders = ['connection', 'keep-alive', 'proxy-connection', 'transfer-encoding', 'upgrade'];
