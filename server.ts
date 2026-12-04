@@ -1,5 +1,5 @@
 import { spawn } from 'bun';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, statfs } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const dataDir = process.env.ACDE_APP_DATA;
@@ -12,6 +12,7 @@ const socket = join(socketDir, 'memos.sock');
 const executable = join(import.meta.dir, 'vendor/memos/memos');
 const upstream = 'http://acde.local';
 const forwardedHeaders = ['connection', 'keep-alive', 'proxy-connection', 'transfer-encoding', 'upgrade'];
+const tmpfs = 0x01021994;
 
 function proxyHeaders(input: Headers) {
   const headers = new Headers(input);
@@ -22,10 +23,26 @@ function proxyHeaders(input: Headers) {
   return headers;
 }
 
-async function startMemos(dataDirectory: string) {
+async function storageDirectory(dataDirectory: string) {
   await mkdir(dataDirectory, { recursive: true });
+  if ((await statfs(dataDirectory)).type !== tmpfs) return dataDirectory;
+
+  // Older Dopame guests mount only the app's storage directory across launches.
+  const appStorage = join(dataDirectory, '..', '..', 'storage', 'app-memos');
+  const storage = await statfs(appStorage).catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (!storage || storage.type === tmpfs) return dataDirectory;
+
+  const memosDirectory = join(appStorage, 'memos-backend');
+  await mkdir(memosDirectory, { recursive: true });
+  return memosDirectory;
+}
+
+async function startMemos(dataDirectory: string) {
+  const storage = await storageDirectory(dataDirectory);
   const memos = spawn({
-    cmd: [executable, '--unix-sock', socket, '--data', dataDirectory, '--instance-url', upstream, '--config-apply', 'off'],
+    cmd: [executable, '--unix-sock', socket, '--data', storage, '--instance-url', upstream, '--config-apply', 'off'],
     stdout: 'inherit',
     stderr: 'inherit',
   });
