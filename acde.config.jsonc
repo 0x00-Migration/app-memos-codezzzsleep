@@ -5,6 +5,76 @@
   "label": "Memos",
   "icon": "accessories-text-editor",
   "entry": "/",
+  "actions": [
+    {
+      "name": "create_tagged_memo",
+      "description": "Create a private Markdown memo in the signed-in Memos account and add a tag. Returns its memo reference.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content": { "type": "string", "minLength": 1, "maxLength": 16384, "description": "Markdown text for the memo" },
+          "tag": { "type": "string", "minLength": 1, "maxLength": 81, "description": "Tag name, optionally starting with #" }
+        },
+        "required": ["content", "tag"],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": { "memo": { "type": "string" }, "tag": { "type": "string" } },
+        "required": ["memo", "tag"]
+      }
+    },
+    {
+      "name": "attach_memo_image",
+      "description": "Attach one PNG or JPEG file chosen by the user in the Memos window to a memo they own. Supply its memo reference from create_tagged_memo or search_memos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "memo": { "type": "string", "pattern": "^memos/[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$", "description": "Memo reference such as memos/abc123" }
+        },
+        "required": ["memo"],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": { "memo": { "type": "string" }, "attachment": { "type": "string" } },
+        "required": ["memo", "attachment"]
+      },
+      "longRunning": true
+    },
+    {
+      "name": "search_memos",
+      "description": "Find the signed-in user's own top-level Memos notes by keyword, tag, or both. Returns up to ten memo references, tags, and short excerpts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": { "type": "string", "minLength": 1, "maxLength": 250, "description": "Text to find in memo contents" },
+          "tag": { "type": "string", "minLength": 1, "maxLength": 81, "description": "Tag to filter by, optionally starting with #" }
+        },
+        "anyOf": [{ "required": ["keyword"] }, { "required": ["tag"] }],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "memos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "memo": { "type": "string" },
+                "tags": { "type": "array", "items": { "type": "string" } },
+                "excerpt": { "type": "string" }
+              },
+              "required": ["memo", "tags", "excerpt"]
+            }
+          }
+        },
+        "required": ["memos"]
+      },
+      "annotations": { "readOnly": true }
+    }
+  ],
   "backend": {
     "entry": "server.ts",
     "files": ["vendor/memos/memos", "LICENSE"]

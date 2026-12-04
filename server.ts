@@ -13,6 +13,12 @@ const executable = join(import.meta.dir, 'vendor/memos/memos');
 const upstream = 'http://acde.local';
 const forwardedHeaders = ['connection', 'keep-alive', 'proxy-connection', 'transfer-encoding', 'upgrade'];
 const tmpfs = 0x01021994;
+const database = 'memos_prod.db';
+const actionsScript = new HTMLRewriter().on('head', {
+  element(head) {
+    head.append('<script type="module" src="/dopame/actions.js"></script>', { html: true });
+  },
+});
 
 function proxyHeaders(input: Headers) {
   const headers = new Headers(input);
@@ -25,16 +31,19 @@ function proxyHeaders(input: Headers) {
 
 async function storageDirectory(dataDirectory: string) {
   await mkdir(dataDirectory, { recursive: true });
-  if ((await statfs(dataDirectory)).type !== tmpfs) return dataDirectory;
+  const dataIsTemporary = (await statfs(dataDirectory)).type === tmpfs;
+  if (!dataIsTemporary && await Bun.file(join(dataDirectory, database)).exists()) return dataDirectory;
 
   // Older Dopame guests mount only the app's storage directory across launches.
   const appStorage = join(dataDirectory, '..', '..', 'storage', 'app-memos');
+  const memosDirectory = join(appStorage, 'memos-backend');
+  // A newer runtime may start mounting ACDE_APP_DATA after an earlier launch wrote here.
+  if (!dataIsTemporary && !await Bun.file(join(memosDirectory, database)).exists()) return dataDirectory;
   const storage = await statfs(appStorage).catch((error: NodeJS.ErrnoException) => {
     if (error.code !== 'ENOENT') throw error;
   });
   if (!storage || storage.type === tmpfs) return dataDirectory;
 
-  const memosDirectory = join(appStorage, 'memos-backend');
   await mkdir(memosDirectory, { recursive: true });
   return memosDirectory;
 }
@@ -92,6 +101,10 @@ export default {
     const headers = proxyHeaders(request.headers);
     headers.delete('host');
     headers.set('accept-encoding', 'identity');
+    // The upstream list query wraps client cancellations as internal SQLite errors.
+    const signal = request.method === 'POST' && pathname === '/memos.api.MemoService/ListMemos'
+      ? AbortSignal.timeout(15_000)
+      : request.signal;
 
     try {
       const response = await fetch(`${upstream}${pathname}${search}`, {
@@ -100,13 +113,22 @@ export default {
         headers,
         body: request.body,
         redirect: 'manual',
-        signal: request.signal,
+        signal,
         decompress: false,
       });
-      return new Response(response.body, {
+      const responseHeaders = proxyHeaders(response.headers);
+      const page = request.method === 'GET' && response.status === 200
+        && !/^\/(?:api|file|memos\.api)(?:[/.]|$)/.test(pathname)
+        && responseHeaders.get('content-type')?.startsWith('text/html');
+      if (page) {
+        responseHeaders.delete('content-length');
+        responseHeaders.delete('etag');
+      }
+      const proxied = new Response(response.body, {
         status: response.status,
-        headers: proxyHeaders(response.headers),
+        headers: responseHeaders,
       });
+      return page ? actionsScript.transform(proxied) : proxied;
     } catch (error) {
       if (!request.signal.aborted) console.error('Memos request failed.', error);
       return new Response('Memos is temporarily unavailable.', { status: 503 });
