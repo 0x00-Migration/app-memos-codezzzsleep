@@ -1,0 +1,40 @@
+# Memos for Dopame OS
+
+Memos 是一款支持 Markdown、标签和图片附件的轻量笔记应用。此仓库是 Star Hunter 的 Dopame OS Linux x86_64 参赛作品。
+
+## 原项目
+
+[Memos 26.11.3](https://github.com/usememos/memos/releases/tag/26.11.3)，上游提交 `09a874553a767d0b627c430b896809cf4cf8c3e6`，采用 [MIT 许可证](LICENSE)。`vendor/memos/memos` 是官方 Linux amd64 发布包里的可执行文件。下载时已按发布页的 `checksums.txt` 校验，解包后文件的 SHA-256 为 `53b6292c621b47354178d623395e84bf18837307f039db0e2f67b96eae92fabf`。
+
+## 安装和使用
+
+在 Dopame OS 安装构建产物后，从应用列表打开 **Memos**。首次打开时，在初始化页设置用户名和密码，创建本地管理员。之后可以在时间线编辑区直接写备忘。构建产物包含 Memos 程序和前端资源，安装后即可在本机使用。
+
+在 Linux x86_64 开发机上，可用赛事指定的 acdev 1.2.3 和 Bun 1.4.5 构建。`acdev build` 输出 `.acde/`，`acdev dev` 在开发运行时打开应用。
+
+```sh
+bun install --frozen-lockfile
+acdev check --platform linux
+acdev build
+```
+
+## 改动及依赖
+
+- `server.ts` 让 Dopame 自动启动和停止 Memos 进程，通过应用私有目录中的 `memos.sock`（AF_UNIX）转发同源页面、接口和附件请求。
+- `public/` 包含从同版本发布版提取的前端文件。Dopame 运行时直接读取安装包里的 ES 模块，页面和 API 仍由随包的 Memos 后端提供。
+- 随包服务为 Memos 26.11.3。数据库使用程序内置的 SQLite，数据库与附件均归应用数据目录 `ACDE_APP_DATA`。验收所需功能无需现场安装服务或配置第三方账号。
+
+## 核心功能怎么验
+
+1. **首次注册成为管理员。** 打开 Memos，在初始化页设定用户名和密码，选择 **Create admin account**。完成后应进入时间线，菜单中显示自己的账号。
+2. **写带标签的备忘。** 在时间线编辑区输入 `Dopame 验收笔记 #starhunter`，选择 **Save**。时间线应显示新备忘，侧栏应出现 `#starhunter` 标签。
+3. **给备忘附一张图片。** 写第二条备忘 `图片附件检查 #starhunter`，从编辑区的 **Add → Add attachment** 选择本机 PNG 或 JPEG，再保存。时间线上应显示图片缩略图，点击后可预览。
+4. **按标签筛选、按关键字搜索。** 建一条带其他标签的备忘，再点击侧栏的 `#starhunter`，应只看到对应标签的备忘。点侧栏 **Search**，选择 **Text**，搜索 `图片附件检查`，应命中带图片的备忘。完全退出应用再打开，备忘、标签和图片应仍可访问。
+
+## 已知问题
+
+开发运行时里，跨窗口实时更新有时会显示 **Live updates unavailable**。在同一窗口内保存、查看和搜索数据仍可使用，其他窗口重新打开后会读到已保存的内容。
+
+## AI 工具
+
+使用 OpenAI Codex 辅助编写 Dopame 适配层、验证交互及整理文档。
