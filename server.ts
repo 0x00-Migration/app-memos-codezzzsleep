@@ -67,6 +67,8 @@ void ready.catch((error) => {
 });
 
 export default {
+  // Memos sends SSE heartbeats every 30 seconds, beyond Bun's default idle timeout.
+  idleTimeout: 0,
   async fetch(request: Request): Promise<Response> {
     await ready;
     const { pathname, search } = new URL(request.url);
