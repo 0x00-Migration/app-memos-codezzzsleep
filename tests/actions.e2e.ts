@@ -1,7 +1,7 @@
 import { expect, test } from 'acdev/test';
 import { copyFile, writeFile } from 'node:fs/promises';
 
-test('image action cancels an empty selection and rejects an unreadable PNG', async ({ app, acde, home }) => {
+test('creates and searches a memo, then validates image cancellation and upload', async ({ app, acde, home }) => {
   if (!app) throw new Error('Memos window is missing');
   await app.getByRole('textbox', { name: 'Username', exact: true }).fill('image-action-test');
   await app.getByRole('textbox', { name: 'Password', exact: true }).fill('Temporary!ImageAction2026');
@@ -15,6 +15,9 @@ test('image action cancels an empty selection and rejects an unreadable PNG', as
   });
   if (!('ok' in created) || !created.ok) throw new Error('Memos could not create the fixture memo');
   const { memo } = created.output as { memo: string };
+  const found = await acde.action('memos', 'search_memos', { keyword: 'Image action test', tag: 'image-action' });
+  if (!('ok' in found) || !found.ok) throw new Error('Memos could not search for the fixture memo');
+  expect((found.output as { memos: { memo: string }[] }).memos.some(row => row.memo === memo)).toBe(true);
   const dialog = app.getByRole('dialog', { name: 'Attach an image' });
   const picker = dialog.getByRole('button', { name: 'Choose image', exact: true });
 
