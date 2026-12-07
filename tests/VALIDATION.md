@@ -42,3 +42,9 @@ On the same public OS under TCG, one initial `search_memos` request from the clo
 - Preserve and recheck the previously observed React #130 reopen failure; six subsequent successful historical reopens do not establish its cause or a fix.
 
 The historical complete OS claims in README describe an earlier package on the public 2026-12-03 image and remain separate from the candidate replay above. No official excellent grade, bonus score or ranking has been awarded here.
+
+## Real system Chief acceptance (2026-12-08)
+
+Current results supersede the earlier unverified natural-language items above. 真实总管已通过自然语言选择并调用 create_tagged_memo、search_memos、attach_memo_image，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json)。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
+
+The runtime source SHA, exact actual model calls and outputs, persistence evidence and remaining limits are in [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json). This was the public 2026-12-05 OS under TCG with SDK 1.2.3-ces.2, guest Bun 1.4.4 and the user-selected FreeGG gpt-6.1-sol via a local Responses adapter. User file selection is recorded separately. No official grade or score is claimed.

@@ -73,3 +73,9 @@ acdev build
 ## 参赛指南与后续维护
 
 后续维护者与 Agent 请先读 [AGENTS.md](AGENTS.md)、[完整 Star Hunter 参赛指南](docs/Star-Hunter-Participation-Guide-2026-12-07.md)和[本项目验收清单](docs/CONTEST-CHECKLIST.md)。完整指南保留 2026-12-07 原文；当前证据与待验项以验收清单和验证记录核对，不能把历史建议或条件分数当作官方结论。
+
+## 真实总管验收记录
+
+2026-12-08：自然语言实际调用 create_tagged_memo、search_memos、attach_memo_image 已完成，返回与真实存储匹配。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
+
+[逐项证据与环境](tests/CHIEF-ACCEPTANCE.json)；[验收清单](docs/CONTEST-CHECKLIST.md)。正常图片选择需要用户参与；上述本地结果不代替正式环境与官方评分。
