@@ -29,5 +29,12 @@
     "subsequent_real_selection": "success; exactly one new attachment",
     "result": "passed"
   },
-  "not_verified": ["fresh empty-database admin creation in this OS replay", "request AbortSignal in complete OS", "organizer frozen-image equivalence", "independent natural-language Chief workflow", "official grade or score"]
+  "closed_application_probe": {
+    "action": "search_memos",
+    "initial_attempt": "no_handler: not registered within runtime 10-second deadline",
+    "later_cold_attempt": "passed; 25.1 seconds including close and query",
+    "after_ready": "passed",
+    "conclusion": "mixed TCG timing evidence; target-system cold-start stability unverified; open and wait for the signed-in page before calling"
+  },
+  "not_verified": ["fresh empty-database admin creation in this OS replay", "request AbortSignal in complete OS", "organizer frozen-image equivalence", "target-system cold-start stability", "independent natural-language Chief workflow", "official grade or score"]
 }

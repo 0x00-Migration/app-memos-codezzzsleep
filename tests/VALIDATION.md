@@ -28,12 +28,16 @@ The installed package was clean-built from `4f2eb0f35223427e9b13551e122172877266
 
 Sanitized result summary: [OS-REPLAY.json](OS-REPLAY.json). Business mutations used current inspect/act role/name refs. Read-only GET/hash/theme evidence was separate. Native portal keyboard input and app-launch plumbing were explicit exceptions to page semantic driving. No credentials or access tokens are included in this evidence.
 
+### Closed-application action probe
+
+On the same public OS under TCG, one initial `search_memos` request from the closed application returned `no_handler` because no handler registered within the runtime's 10-second deadline. A later complete closed-application probe succeeded (25.1 seconds measured for closing plus querying), and requests after observing the ready page succeeded. This is mixed evidence, not a claim that all cold requests fail or that official cold-start stability passed. Startup timing/runtime behavior versus an application defect has not been established. Open Memos, wait for its signed-in page to be ready, then call its actions while target-system timing is confirmed. No runtime timeout or permissions were bypassed.
+
 ## Remaining verification
 
 - Fresh administrator creation passed in developer E2E; this candidate OS replay reused an existing account instead of initializing an empty database.
 - Establish the public image's relation to the confirmed contest system and repeat any organizer-required acceptance there.
 - Give the system agent natural-language tasks covering all core items through named semantic controls, retaining the actual task and result.
-- App wake-up and independent natural-language action selection remain separate from scripted full-system action calls and one-call approvals.
+- App wake-up had mixed TCG results as described above; target-system cold-start stability and independent natural-language action selection remain separate from scripted calls and one-call approvals.
 - AbortSignal/request interruption was not separately exercised in the complete system; GTK Escape and page Cancel were verified.
 - Preserve and recheck the previously observed React #130 reopen failure; six subsequent successful historical reopens do not establish its cause or a fix.
 
