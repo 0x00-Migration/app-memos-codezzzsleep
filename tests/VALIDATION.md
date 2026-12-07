@@ -15,7 +15,7 @@ Environment: Linux x86_64, Bun 1.4.5, acdev and copied SDK 1.2.3-ces.2, headless
 
 The editor adapter labels only unnamed contenteditable memo editors, including editors mounted after navigation. The core test exercises this through the runtime's semantic locator. The action test uses the developer fixture's file chooser; it does not exercise an OS portal window.
 
-CI pins Bun 1.4.5 and acdev 1.2.3-ces.2, checks and builds the package, and runs both E2E files. Local passing results do not establish that a not-yet-submitted CI run passed.
+Hosted CI currently retains the baseline acdev 1.2.3 configuration and checks/builds the package; it does not run these E2E files. Local checks, builds and both E2E files passed with acdev 1.2.3-ces.2 and Bun 1.4.5. GitHub rejected publication of the proposed workflow update because the current OAuth credential lacks the workflow scope. The CES2/Bun-pinned E2E workflow is preserved separately as `memos-ces2-ci.patch`; applying and committing that patch requires workflow-authorized publication. No hosted CES2/E2E result is claimed here.
 
 ## Complete OS verification still required for this candidate
 
