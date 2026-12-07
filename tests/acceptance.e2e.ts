@@ -22,7 +22,7 @@ test('sets up Memos and completes the memo, image, tag and search workflow twice
   const account = app.getByRole('button', { name: `Account: ${username}` });
   await expect(account).toBeVisible();
 
-  const editor = app.locator('.memo-editor-content [contenteditable="true"]');
+  const editor = app.getByRole('textbox', { name: 'Memo content', exact: true });
   const save = app.getByRole('button', { name: 'Save', exact: true });
   const control = app.getByText('An unrelated control memo', { exact: true });
   const removeFilter = app.getByRole('button', { name: 'Remove filter', exact: true });

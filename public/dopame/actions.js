@@ -1,3 +1,5 @@
+import './semantics.js';
+
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const MEMO_NAME = /^memos\/[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$/;
 const TAG_NAME = /^[\p{L}\p{N}_-]+(?:\/[\p{L}\p{N}_-]+)*$/u;
