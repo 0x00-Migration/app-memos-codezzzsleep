@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-07",
+  "source_sha": "4f2eb0f35223427e9b13551e12217287726652fe",
+  "runtime_equivalent_publish_sha": "f4582222cdccf871570aca935d5aca4f1bba6d88",
+  "image": "dopameos-20261205T020004Z-x86_64.qcow2",
+  "tool": "acdev 1.2.3-ces.2",
+  "execution": "scripted semantic UI with actual GTK portal; GET-only evidence; not independent natural-language Chief execution",
+  "semantic_core": {
+    "marker": "9f3f5f6401",
+    "rounds": 2,
+    "same_data": true,
+    "preexisting_memos": 11,
+    "memos_before_complete_exit": 14,
+    "flows": ["memo text and tag", "real image attachment", "tag filter", "body keyword search", "remove filters"],
+    "old_memo_and_attachment_hashes_unchanged": true,
+    "result": "passed"
+  },
+  "complete_exit_reopen": {
+    "all_windows_closed": true,
+    "native_backend_exit_checked": true,
+    "retained": ["account", "old and new memo bodies", "tags", "attachment bytes", "changed dark theme"],
+    "result": "passed"
+  },
+  "native_cancellation": {
+    "marker": "bad4dea128",
+    "portal_escape": "cancelled",
+    "page_cancel": "cancelled",
+    "memo_and_attachment_bytes_unchanged_after_both": true,
+    "subsequent_real_selection": "success; exactly one new attachment",
+    "result": "passed"
+  },
+  "closed_application_probe": {
+    "action": "search_memos",
+    "initial_attempt": "no_handler: not registered within runtime 10-second deadline",
+    "later_cold_attempt": "passed; 25.1 seconds including close and query",
+    "after_ready": "passed",
+    "conclusion": "mixed TCG timing evidence; target-system cold-start stability unverified; open and wait for the signed-in page before calling"
+  },
+  "not_verified": ["fresh empty-database admin creation in this OS replay", "request AbortSignal in complete OS", "organizer frozen-image equivalence", "target-system cold-start stability", "independent natural-language Chief workflow", "official grade or score"]
+}
