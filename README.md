@@ -69,3 +69,7 @@ acdev build
 ## AI 工具
 
 使用 OpenAI Codex 辅助编写 Dopame 适配层、验证交互及整理文档。
+
+## 参赛指南与后续维护
+
+后续维护者与 Agent 请先读 [AGENTS.md](AGENTS.md)、[完整 Star Hunter 参赛指南](docs/Star-Hunter-Participation-Guide-2026-12-07.md)和[本项目验收清单](docs/CONTEST-CHECKLIST.md)。完整指南保留 2026-12-07 原文；当前证据与待验项以验收清单和验证记录核对，不能把历史建议或条件分数当作官方结论。
