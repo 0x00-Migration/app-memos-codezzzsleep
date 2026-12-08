@@ -27,13 +27,30 @@ function tagName(value) {
   return tag;
 }
 
+function checkCancellation(signal) {
+  if (signal.aborted) throw new ActionError('cancelled', 'The Memos action was cancelled.');
+}
+
+async function sessionAccessToken(signal) {
+  checkCancellation(signal);
+  const cached = localStorage.getItem('memos_access_token');
+  const expiresAt = Date.parse(localStorage.getItem('memos_token_expires_at') ?? '');
+  if (cached && expiresAt > Date.now()) return cached;
+
+  // Memos 26.11.3 already maintains its refresh cookie and in-memory token.
+  // Reuse that flow when the persisted access token has expired. Load it only
+  // when an action needs it, so handler registration doesn't wait for this bundle.
+  const { z: currentAccessToken } = await import('../assets/AuthContext-DjHlql2l.js');
+  checkCancellation(signal);
+  const token = await currentAccessToken();
+  checkCancellation(signal);
+  if (!token) throw new ActionError('sign_in_required', 'Open Memos and sign in before using its actions.');
+  return token;
+}
+
 async function memosApi(path, signal, body) {
   // Use the signed-in page session. Account credentials never pass through an action.
-  const token = localStorage.getItem('memos_access_token');
-  const expiresAt = Date.parse(localStorage.getItem('memos_token_expires_at') ?? '');
-  if (!token || !(expiresAt > Date.now())) {
-    throw new ActionError('sign_in_required', 'Open Memos and sign in before using its actions.');
-  }
+  const token = await sessionAccessToken(signal);
 
   const headers = { Authorization: `Bearer ${token}` };
   if (body) headers['Content-Type'] = 'application/json';
