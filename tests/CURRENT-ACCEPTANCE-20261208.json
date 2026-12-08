@@ -33,8 +33,11 @@
   },
   "ci": {
     "tool": "1.2.3-ces.7",
-    "check_build_artifact": "passed",
-    "automatic_e2e": false
+    "check_build_artifact": "Passed on the preceding main; current result is bound to its matching CI run",
+    "automatic_e2e": true,
+    "bun": "1.4.5",
+    "e2e_results": "See the GitHub run for the matching commit",
+    "desktop_multi_window": false
   },
   "official_grade_score_ranking": "unknown",
   "current_provider": "tokenrhythm",

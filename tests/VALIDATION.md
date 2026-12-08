@@ -61,8 +61,12 @@ This proves the observed registration-order regression in this environment. It d
 
 Session refresh and cold-registration fixes are merged as PRs #7 and #8. The original cold failure, one-call candidate success and actual runtime/file binding are retained in STARTUP-REGRESSION.json. The real Chief completed two semantic UI rounds, images, Light/Dark and a full close/reopen on the same data. Its first task stopped just before the 14.6-second first frame; the separate read-only continuation checked all four markers, two images and Dark. SQLite, attachment hashes and all 17 restored original files matched.
 
-The earlier acdes native SIGSEGV remains unresolved. Its process/module boundary and missing-symbol limitations are recorded in ../docs/NATIVE-CRASH.md. Current check/build and three developer E2E cases passed, while hosted CES.7 CI does not run E2E. CURRENT-ACCEPTANCE-20261208.json separates these results from the original CES.2/已退役服务 records and official grading.
+The earlier acdes native SIGSEGV remains unresolved. Its process/module boundary and missing-symbol limitations are recorded in ../docs/NATIVE-CRASH.md. Current check/build and three developer E2E cases passed, while the preceding hosted CES.7 CI did not run E2E. CURRENT-ACCEPTANCE-20261208.json separates these results from the original CES.2/已退役服务 records and official grading.
 
 ## Current model service cleanup (2026-12-08)
 
 Current real Chief tests use TokenRhythm / deepseek-v4.1-flash-1017. The retired service and local transport have been removed. Original provider-specific records are retained privately; historical descriptions here use neutral names and are not relabelled as current-model tests.
+
+## Automated developer E2E in CES.7 CI (2026-12-09)
+
+The workflow now pins Bun1.4.5 and runs the existing headless developer E2E before rebuilding the package. Failure diagnostics are uploaded separately and excluded from the installable artifact. Each result is bound to the GitHub run for its exact commit. This does not substitute for real Chief operations or complete-OS persistence/stability checks.
