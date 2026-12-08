@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "image": "public dopameos-20261205T020004Z-x86_64",
+    "accelerator": "TCG",
+    "sdk": "1.2.3-ces.7",
+    "provider": "TokenRhythm",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "baseline": {
+    "main_sha": "595250b7ca46516bac08f0be84d816a41c808480",
+    "runtime_tree_sha": "af5ea27e30e3c34478e7567121c08ffbe2651170",
+    "task": "chief-tokenrhythm-memos-current-cold-20261208-3",
+    "search_calls": 1,
+    "result": "no_handler: memos registered no handler for search_memos within 10s"
+  },
+  "candidate": {
+    "implementation_sha": "63f0d1abda1cfb20c80db2c4a6a633f3f290bfd6",
+    "task": "chief-tokenrhythm-memos-early-registration-cold-20261208-4",
+    "search_calls": 1,
+    "result": "success",
+    "memo": "memos/UmUqkQnyjgHWKH9eMUyQD8",
+    "retained_body_markers": 4,
+    "package_files_and_modes_verified": 262,
+    "actual_runtime_path_verified": true
+  },
+  "checks": {
+    "check": "passed",
+    "build": "passed",
+    "developer_e2e": "3 passed, 0 failed"
+  },
+  "limits": [
+    "One cold call per tree; no repeated retry loop",
+    "Public image does not establish official machine equivalence",
+    "Earlier native acdes SIGSEGV unresolved",
+    "No official grade or score claimed"
+  ]
+}
