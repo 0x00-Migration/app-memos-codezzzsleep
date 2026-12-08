@@ -56,3 +56,9 @@ The upstream frontend module preceded the injected action module, so a closed-ap
 On the public 2026-12-05 OS under TCG, using SDK/acdev 1.2.3-ces.7 and the same isolated signed-in data, the real Chief's single cold `search_memos` call on the preceding main tree returned `no_handler`. With this change, the same query from a fully stopped Memos returned the expected memo and all four retained body markers. All 262 installed package files and executable modes matched the candidate build; the running Go executable and Bun entrypoint came from that package. [STARTUP-REGRESSION.json](STARTUP-REGRESSION.json) records the comparison. Configuration check, build and all three developer E2E cases passed.
 
 This proves the observed registration-order regression in this environment. It does not establish general cold-start timing on the official machine or fix the earlier acdes SIGSEGV. That crash remains unresolved; successful later reads and reopening are separate evidence.
+
+## Current CES.7 acceptance and native crash boundary (2026-12-08)
+
+Session refresh and cold-registration fixes are merged as PRs #7 and #8. The original cold failure, one-call candidate success and actual runtime/file binding are retained in STARTUP-REGRESSION.json. The real Chief completed two semantic UI rounds, images, Light/Dark and a full close/reopen on the same data. Its first task stopped just before the 14.6-second first frame; the separate read-only continuation checked all four markers, two images and Dark. SQLite, attachment hashes and all 17 restored original files matched.
+
+The earlier acdes native SIGSEGV remains unresolved. Its process/module boundary and missing-symbol limitations are recorded in ../docs/NATIVE-CRASH.md. Current check/build and three developer E2E cases passed, while hosted CES.7 CI does not run E2E. CURRENT-ACCEPTANCE-20261208.json separates these results from the original CES.2/FreeGG records and official grading.

@@ -12,7 +12,7 @@ Memos 是一款支持 Markdown、标签和图片附件的轻量笔记应用。�
 
 首次打开时，在初始化页设置用户名和密码，创建本地管理员。之后可以在时间线编辑区直接写备忘。
 
-在 Linux x86_64 开发机上，可用赛事指定的 acdev 1.2.3-ces.2 和 Bun 1.4.5 构建。`acdev build` 输出 `.acde/`，`acdev dev` 在开发运行时打开应用。
+在 Linux x86_64 开发机上，可用赛事指定的 当前主线的 acdev/SDK 1.2.3-ces.7 和 Bun 1.4.5 构建。`acdev build` 输出 `.acde/`，`acdev dev` 在开发运行时打开应用。
 
 ```sh
 bun install --frozen-lockfile
@@ -54,9 +54,9 @@ acdev build
 
 ## 验证环境
 
-本轮使用 acdev/SDK 1.2.3-ces.2、Bun 1.4.5 完成配置检查、构建及两个开发 E2E 测试。核心测试用文本框角色和 `Memo content` 名称定位编辑器，运行两轮备忘、附件、标签筛选及关键词搜索，结束时退出登录再登录；它没有验证全部窗口和后端退出后的重开。
+早期开发验证使用 acdev/SDK 1.2.3-ces.2、Bun 1.4.5 完成配置检查、构建及两个开发 E2E 测试。核心测试用文本框角色和 `Memo content` 名称定位编辑器，运行两轮备忘、附件、标签筛选及关键词搜索，结束时退出登录再登录；它没有验证全部窗口和后端退出后的重开。
 
-当前 GitHub CI 保留原有 acdev 1.2.3 配置检查和构建，未运行上述 E2E。升级工作流的发布被 GitHub 拒绝，原因为当前凭据缺少 workflow scope；对应 CES2/E2E 改动已另存 `memos-ces2-ci.patch`，待具备工作流发布权限后作为独立提交追加。本地测试结果不等于已通过托管 CES2/E2E 检查。
+当前 GitHub CI 已由[主办方适配 PR #6](https://github.com/0x00-Migration/app-memos-codezzzsleep/pull/6)升级为 acdev 1.2.3-ces.7，执行配置检查、构建和产物上传，仍未运行 `acdev test`。本地 E2E、真实总管操作和托管 CI 的结果分别记录。早期因凭据权限不足未发布的 CES2/E2E 工作流补丁保留为历史证据。2026-12-08 最新官网安装入口已指向 CES.8；本仓库当前 main 和本轮证据仍明确绑定 CES.7，不把开发工具更新视为公开镜像原生系统更新。
 
 既有完整系统记录来自 Dopame OS 官方公开的 2026-12-03 x86_64 镜像：首次注册和两轮备忘、附件、标签筛选及关键词搜索通过，第二轮使用第一轮保留的数据；关闭应用再打开后，账号、备忘、图片和更改后的主题保留。这些历史结果不替代本轮候选包的完整系统复验。开发时可运行 `acdev test tests/acceptance.e2e.ts` 复测核心流程。
 
@@ -76,7 +76,11 @@ acdev build
 
 后续维护者与 Agent 请先读 [AGENTS.md](AGENTS.md)、[完整 Star Hunter 参赛指南](docs/Star-Hunter-Participation-Guide-2026-12-07.md)和[本项目验收清单](docs/CONTEST-CHECKLIST.md)。完整指南保留 2026-12-07 原文；当前证据与待验项以验收清单和验证记录核对，不能把历史建议或条件分数当作官方结论。
 
-## 真实总管验收记录
+## 当前 CES.7 补验
+
+2026-12-08 CES.7 补验：可续期登录会话修复 [#7](https://github.com/0x00-Migration/app-memos-codezzzsleep/pull/7) 和冷启动动作提前注册修复 [#8](https://github.com/0x00-Migration/app-memos-codezzzsleep/pull/8) 已合入 main。真实总管的冷调用前后对照由 `no_handler` 变为返回预期备忘；同一备忘两轮、两图、深色主题及重开后读回均有实际界面和磁盘证据。首次重开补验任务在首帧前提前结束，其失败记录保留；续接完成只读核对。原 17 个文件已恢复并核对哈希。**早期 acdes 原生 SIGSEGV 仍未归因或确认修复，稳定性验收仍未闭环。** [当前逐项证据](tests/CURRENT-ACCEPTANCE-20261208.json)和[原生崩溃责任边界](docs/NATIVE-CRASH.md)分别记录；后续成功不抹掉原崩溃。
+
+## 早期真实总管验收记录（CES.2）
 
 2026-12-08：自然语言实际调用 create_tagged_memo、search_memos、attach_memo_image 已完成，返回与真实存储匹配。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
 
