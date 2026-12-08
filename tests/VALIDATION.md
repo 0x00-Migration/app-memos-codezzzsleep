@@ -45,9 +45,9 @@ The historical complete OS claims in README describe an earlier package on the p
 
 ## Real system Chief acceptance (2026-12-08)
 
-Current results supersede the earlier unverified natural-language items above. 真实总管已通过自然语言选择并调用 create_tagged_memo、search_memos、attach_memo_image，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json)。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
+Current results supersede the earlier unverified natural-language items above. 真实总管已通过自然语言选择并调用 create_tagged_memo、search_memos、attach_memo_image，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CURRENT-ACCEPTANCE-20261208.json](CURRENT-ACCEPTANCE-20261208.json)。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
 
-The runtime source SHA, exact actual model calls and outputs, persistence evidence and remaining limits are in [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json). This was the public 2026-12-05 OS under TCG with SDK 1.2.3-ces.2, guest Bun 1.4.4 and the user-selected FreeGG gpt-6.1-sol via a local Responses adapter. User file selection is recorded separately. No official grade or score is claimed.
+The runtime source SHA, exact actual model calls and outputs, persistence evidence and remaining limits are in [CURRENT-ACCEPTANCE-20261208.json](CURRENT-ACCEPTANCE-20261208.json). This was the public 2026-12-05 OS under TCG with SDK 1.2.3-ces.2, guest Bun 1.4.4 and the user-selected 已退役服务 已退役的历史模型 via a local Responses adapter. User file selection is recorded separately. No official grade or score is claimed.
 
 ## Early action registration regression (2026-12-08)
 
@@ -61,4 +61,8 @@ This proves the observed registration-order regression in this environment. It d
 
 Session refresh and cold-registration fixes are merged as PRs #7 and #8. The original cold failure, one-call candidate success and actual runtime/file binding are retained in STARTUP-REGRESSION.json. The real Chief completed two semantic UI rounds, images, Light/Dark and a full close/reopen on the same data. Its first task stopped just before the 14.6-second first frame; the separate read-only continuation checked all four markers, two images and Dark. SQLite, attachment hashes and all 17 restored original files matched.
 
-The earlier acdes native SIGSEGV remains unresolved. Its process/module boundary and missing-symbol limitations are recorded in ../docs/NATIVE-CRASH.md. Current check/build and three developer E2E cases passed, while hosted CES.7 CI does not run E2E. CURRENT-ACCEPTANCE-20261208.json separates these results from the original CES.2/FreeGG records and official grading.
+The earlier acdes native SIGSEGV remains unresolved. Its process/module boundary and missing-symbol limitations are recorded in ../docs/NATIVE-CRASH.md. Current check/build and three developer E2E cases passed, while hosted CES.7 CI does not run E2E. CURRENT-ACCEPTANCE-20261208.json separates these results from the original CES.2/已退役服务 records and official grading.
+
+## Current model service cleanup (2026-12-08)
+
+Current real Chief tests use TokenRhythm / deepseek-v4.1-flash-1017. The retired service and local transport have been removed. Original provider-specific records are retained privately; historical descriptions here use neutral names and are not relabelled as current-model tests.

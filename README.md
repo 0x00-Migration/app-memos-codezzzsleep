@@ -84,4 +84,8 @@ acdev build
 
 2026-12-08：自然语言实际调用 create_tagged_memo、search_memos、attach_memo_image 已完成，返回与真实存储匹配。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
 
-[逐项证据与环境](tests/CHIEF-ACCEPTANCE.json)；[验收清单](docs/CONTEST-CHECKLIST.md)。正常图片选择需要用户参与；上述本地结果不代替正式环境与官方评分。
+[逐项证据与环境](tests/CURRENT-ACCEPTANCE-20261208.json)；[验收清单](docs/CONTEST-CHECKLIST.md)。正常图片选择需要用户参与；上述本地结果不代替正式环境与官方评分。
+
+## 当前总管模型配置
+
+当前总管开发验收只使用 DeepSeek（TokenRhythm，`deepseek-v4.1-flash-1017`）。旧模型服务和桥接入口已删除。旧提供者的原始验收文件移出参赛代码并私有保存；本文与验收清单仅展示中性历史说明，不将旧结果改称为 DeepSeek 新测试。[当前记录](tests/CURRENT-ACCEPTANCE-20261208.json)。
