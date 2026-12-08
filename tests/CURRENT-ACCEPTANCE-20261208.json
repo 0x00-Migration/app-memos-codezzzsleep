@@ -36,5 +36,9 @@
     "check_build_artifact": "passed",
     "automatic_e2e": false
   },
-  "official_grade_score_ranking": "unknown"
+  "official_grade_score_ranking": "unknown",
+  "current_provider": "tokenrhythm",
+  "current_model": "deepseek-v4.1-flash-1017",
+  "retired_provider_removed": true,
+  "historical_originals": "Retained privately, not rewritten as new-provider tests"
 }

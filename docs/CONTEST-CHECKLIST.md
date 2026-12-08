@@ -31,7 +31,7 @@
 ## 尚未通过或未知
 
 - 首次管理员初始化已在早期真实总管隔离环境通过；完整 OS 的 AbortSignal 中止仍未单独补验。历史 React #130 与原生 SIGSEGV 均不能声明已从根因修复。当前 CES.7 的动作注册修复有单次冷调用前后对照，正式目标机一般冷启动时限仍待确认。
-- 真实总管已通过自然语言选择并调用 create_tagged_memo、search_memos、attach_memo_image，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](../tests/CHIEF-ACCEPTANCE.json)。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
+- 真实总管已通过自然语言选择并调用 create_tagged_memo、search_memos、attach_memo_image，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CURRENT-ACCEPTANCE-20261208.json](../tests/CURRENT-ACCEPTANCE-20261208.json)。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
 - 公开 12/05 镜像与官方 12/04 冻结环境等价关系未知；TCG 启动等待不能直接判为源码 Bug，也不能声称目标机冷唤起稳定通过。
 - 官方优秀等级、+10 语义操作、+15 调用、原创功能分和排名均待官方判断。B 档基础 20 分同样以优秀为前提，当前没有已确认得分。
 
@@ -55,6 +55,6 @@ acdev test tests/actions.e2e.ts
 
 ## 2026-12-08 早期真实总管验收（CES.2）
 
-真实总管已通过自然语言选择并调用 create_tagged_memo、search_memos、attach_memo_image，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](../tests/CHIEF-ACCEPTANCE.json)。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
+真实总管已通过自然语言选择并调用 create_tagged_memo、search_memos、attach_memo_image，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CURRENT-ACCEPTANCE-20261208.json](../tests/CURRENT-ACCEPTANCE-20261208.json)。真实总管已初始化隔离管理员，并完成同一备忘两轮正文、两张 PNG、标签与正文筛选、切换 Dark、全窗口关闭。第一次重开发生 acdes 原生 SIGSEGV，不能判为稳定性通过；后续重开核对正文、两图、账号和本地存储 memos-theme=default-dark 均保留。原 17 个文件已核对哈希并恢复，测试数据另保留。
 
-使用公开 12/05 镜像、TCG、acdev/SDK 1.2.3-ces.2、客机 Bun 1.4.4；指定 FreeGG 的 gpt-6.1-sol，经本地 Responses 协议转换实际请求。图片是模型发起功能后，用户经正常文件选择器提供，未注入文件。Bridge 本身不重试 POST；OS SDK 的独立重试有单独记录。模型请求成功、应用调用成功、界面核心全通过和官方计分分别记录。官方优秀、分数及排名仍未知。
+使用公开 12/05 镜像、TCG、acdev/SDK 1.2.3-ces.2、客机 Bun 1.4.4；指定 已退役服务 的 已退役的历史模型，经本地 Responses 协议转换实际请求。图片是模型发起功能后，用户经正常文件选择器提供，未注入文件。Bridge 本身不重试 POST；OS SDK 的独立重试有单独记录。模型请求成功、应用调用成功、界面核心全通过和官方计分分别记录。官方优秀、分数及排名仍未知。
