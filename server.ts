@@ -18,7 +18,8 @@ const tmpfs = 0x01021994;
 const database = 'memos_prod.db';
 const actionsScript = new HTMLRewriter().on('head', {
   element(head) {
-    head.append('<script type="module" src="/dopame/actions.js"></script>', { html: true });
+    // Register actions without waiting for the upstream frontend module.
+    head.prepend('<script type="module" async src="/dopame/actions.js"></script>', { html: true });
   },
 });
 
