@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-08",
+  "sdk": "1.2.3-ces.7",
+  "image": "public dopameos-20261205T020004Z-x86_64",
+  "accelerator": "TCG",
+  "model": "TokenRhythm / deepseek-v4.1-flash-1017",
+  "main_before_docs": "695986e81fd08f567f6f38bff98cd5ad1392c8c7",
+  "session_fix": {
+    "pr": 7,
+    "real_chief_expired_session_query": "passed"
+  },
+  "ui_reopen": {
+    "runtime_source": "af5ea27e30e3c34478e7567121c08ffbe2651170",
+    "two_rounds_and_theme_gui_calls": 45,
+    "first_task": "stopped before first frame; failure retained",
+    "continuation_read_only_gui_calls": 35,
+    "four_body_markers": "matched",
+    "two_images_and_hashes": "matched",
+    "theme": "default-dark",
+    "original_files_restored_and_hash_verified": 17
+  },
+  "cold_registration_fix": {
+    "pr": 8,
+    "comparison": "STARTUP-REGRESSION.json",
+    "baseline": "one real cold call returned no_handler",
+    "candidate": "one real cold call returned expected memo",
+    "runtime_files_and_modes_verified": 262
+  },
+  "stability": {
+    "original_native_sigsegv": "unresolved",
+    "detail": "../docs/NATIVE-CRASH.md",
+    "subsequent_success_does_not_prove_fix": true
+  },
+  "ci": {
+    "tool": "1.2.3-ces.7",
+    "check_build_artifact": "passed",
+    "automatic_e2e": false
+  },
+  "official_grade_score_ranking": "unknown"
+}
