@@ -12,9 +12,12 @@ Memos 是一款支持 Markdown、标签和图片附件的轻量笔记应用。�
 
 首次打开时，在初始化页设置用户名和密码，创建本地管理员。之后可以在时间线编辑区直接写备忘。
 
-在 Linux x86_64 开发机上，可用赛事指定的 当前主线的 acdev/SDK 1.2.3-ces.7 和 Bun 1.4.5 构建。`acdev build` 输出 `.acde/`，`acdev dev` 在开发运行时打开应用。
+在 Linux x86_64 开发机上，使用本仓库固定的 acdev/SDK 1.2.3-ces.7 和 Bun 1.4.5 构建。`acdev build` 输出 `.acde/`，`acdev dev` 在开发运行时打开应用。
 
 ```sh
+curl -fsSL https://dl.0x00.community/ces/acdev/ces-7/install.sh | sh -s -- --version 1.2.3-ces.7 --no-modify-path
+export PATH="$HOME/.acdev/bin:$PATH"
+acdev --version
 bun install --frozen-lockfile
 acdev check --platform linux
 acdev build
@@ -56,7 +59,7 @@ acdev build
 
 早期开发验证使用 acdev/SDK 1.2.3-ces.2、Bun 1.4.5 完成配置检查、构建及两个开发 E2E 测试。核心测试用文本框角色和 `Memo content` 名称定位编辑器，运行两轮备忘、附件、标签筛选及关键词搜索，结束时退出登录再登录；它没有验证全部窗口和后端退出后的重开。
 
-当前 GitHub CI 固定 acdev/SDK 1.2.3-ces.7 和 Bun 1.4.5，执行冻结依赖安装、配置检查、headless 开发 E2E、构建及产物上传。安装包排除测试诊断，失败时另存 E2E 诊断。开发 E2E 与真实总管、完整 OS 两轮和重开分别记录，托管测试不替代后两项。官网当前安装入口已更新到 CES.8，本次主线和证据仍明确绑定 CES.7。
+当前 GitHub CI 固定 acdev/SDK 1.2.3-ces.7 和 Bun 1.4.5，执行冻结依赖安装、配置检查、headless 开发 E2E、构建及产物上传。安装包排除测试诊断，失败时另存 E2E 诊断。开发 E2E 与真实总管、完整 OS 两轮和重开分别记录，托管测试不替代后两项。2026-12-09 核对的官网默认安装器为 CES.10；本仓库构建使用上面的 CES.7 专用入口和固定版本。历史验证保留各自原环境。
 
 既有完整系统记录来自 Dopame OS 官方公开的 2026-12-03 x86_64 镜像：首次注册和两轮备忘、附件、标签筛选及关键词搜索通过，第二轮使用第一轮保留的数据；关闭应用再打开后，账号、备忘、图片和更改后的主题保留。这些历史结果不替代本轮候选包的完整系统复验。开发时可运行 `acdev test tests/acceptance.e2e.ts` 复测核心流程。
 
