@@ -3,6 +3,9 @@ import './semantics.js';
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const MEMO_NAME = /^memos\/[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$/;
 const TAG_NAME = /^[\p{L}\p{N}_-]+(?:\/[\p{L}\p{N}_-]+)*$/u;
+// Cancelling an action cannot dismiss an OS picker that is still awaiting
+// its native response. Keep it exclusive until that response has settled.
+let nativeImagePickerPending = false;
 
 class ActionError extends Error {
   constructor(code, message) {
@@ -107,11 +110,12 @@ async function searchMemos(args, call) {
 
 function pickImage(memo, signal) {
   if (signal.aborted) throw new ActionError('cancelled', 'Image selection was cancelled.');
-  if (document.getElementById('dopame-memos-image-picker')) {
-    throw new ActionError('picker_busy', 'Finish the open image picker first.');
+  if (nativeImagePickerPending || document.getElementById('dopame-memos-image-picker')) {
+    throw new ActionError('picker_busy', 'Close the previous image picker before trying again.');
   }
 
   return new Promise((resolve, reject) => {
+    let settled = false;
     const dialog = document.createElement('dialog');
     dialog.id = 'dopame-memos-image-picker';
     dialog.setAttribute('aria-labelledby', 'dopame-memos-image-title');
@@ -131,6 +135,7 @@ function pickImage(memo, signal) {
     cancel.textContent = 'Cancel';
 
     function cleanup() {
+      settled = true;
       signal.removeEventListener('abort', onCancel);
       dialog.remove();
     }
@@ -145,12 +150,14 @@ function pickImage(memo, signal) {
     signal.addEventListener('abort', onCancel, { once: true });
     choose.addEventListener('click', async () => {
       choose.disabled = true;
+      nativeImagePickerPending = true;
       try {
         // The native portal can close a file input without emitting a cancel event.
         const [handle] = await window.showOpenFilePicker({
           types: [{ description: 'PNG or JPEG images', accept: { 'image/png': ['.png'], 'image/jpeg': ['.jpg', '.jpeg'] } }],
           excludeAcceptAllOption: true,
         });
+        if (settled || signal.aborted) return;
         const file = handle ? await handle.getFile() : null;
         cleanup();
         resolve(file);
@@ -160,6 +167,8 @@ function pickImage(memo, signal) {
           cleanup();
           reject(new ActionError('picker_failed', 'Memos could not open or read the selected file.'));
         }
+      } finally {
+        nativeImagePickerPending = false;
       }
     }, { once: true });
     dialog.append(title, label, choose, cancel);
