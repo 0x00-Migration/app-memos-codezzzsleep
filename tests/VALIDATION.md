@@ -1,5 +1,13 @@
 # Memos candidate validation
 
+## 2026-12-10: cancelled image picker exclusivity (candidate)
+
+Baseline main: `40818cd5382a6f196bc13a737a5b3feb846cdb90`. Cancelling an image action removed its page dialog while `showOpenFilePicker()` was still pending. A second action could enter, and a late native response still called `getFile()`. The candidate retains a module-local pending-picker guard until the native promise settles and ignores selections after cancellation.
+
+Independent deterministic boundary tests (`node --test tests/picker-cancellation.test.mjs`) use the actual picker implementation with a minimal DOM and delayed portal response. On the unmodified baseline: 2 passed, 2 failed. On the candidate: 4 passed, 0 failed, covering action abort, page Cancel, pre-selection cancellation, native cancellation/failure, retry and suppression of late file reads. These are simulated DOM/portal tests, not native GTK or Chief acceptance.
+
+Bun 1.4.5 and acdev/SDK 1.2.3-ces.7: frozen dependency installation, Linux config check, and clean build passed. All three developer E2E tests passed, covering the two-round core workflow, session renewal, image cancellation and upload. This run covers the developer runtime. Full-OS reopen, autonomous Chief acceptance, and the root cause of the historical `acdes` SIGSEGV remain separate checks.
+
 ## 2026-12-07: contest toolchain and semantic editor
 
 Environment: Linux x86_64, Bun 1.4.5, acdev and copied SDK 1.2.3-ces.2, headless developer runtime with software rendering. This is developer verification, separate from the organizer's acceptance environment.
